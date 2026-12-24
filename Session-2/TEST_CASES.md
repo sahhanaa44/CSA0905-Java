@@ -1,16 +1,16 @@
-# Test cases
+# Session 2 – Test Cases
 
-Run the program and record actual outcomes in your report.
-
-| ID | Test | Expected |
+| ID | Scenario | Expected result |
 |---|---|---|
-| T01 | Valid patient registration | Accepted |
+| T01 | Valid patient registration | Patient registered |
 | T02 | Duplicate patient ID | Rejected |
-| T03 | Age below zero | Rejected |
-| T04 | Configured free slot | Token allocated |
-| T05 | Same doctor and time twice | Conflict rejected |
-| T06 | Emergency patient in queue | Highest priority |
-| T07 | Rs.500 teleconsultation | Rs.400 |
-| T08 | Rs.500 teleconsultation + subsidy | Rs.200 |
-| T09 | Unknown token bill | Rejected |
-| T10 | Empty queue | No patient returned |
+| T03 | Valid future appointment | Token allocated |
+| T04 | Same doctor and time | Conflict rejected |
+| T05 | Requested time not in schedule | Rejected |
+| T06 | Emergency patient in queue | Highest priority selected |
+| T07 | Teleconsultation appointment | Remote mode and meeting reference stored |
+| T08 | Eligible patient, Rs.600 in-person fee | Rs.300 |
+| T09 | Eligible patient, Rs.600 teleconsultation fee | Rs.240 |
+| T10 | Blank meeting reference | Rejected |
+| T11 | Blank bill ID | Rejected |
+| T12 | Daily summary | Appointment and queue counts displayed |
