@@ -6,38 +6,39 @@ import java.time.LocalDateTime;
 
 public class Main {
     public static void main(String[] args) {
-        LocalDateTime slot1 = LocalDateTime.now().plusDays(1).withHour(10).withMinute(0).withSecond(0).withNano(0);
-        LocalDateTime slot2 = slot1.plusHours(1);
-        LocalDateTime[][] slots = {{slot1, slot2}};
-        HealthCentreService centre = new HealthCentreService("CHC01", slots);
+        LocalDateTime tomorrow = LocalDateTime.now().plusDays(1).withHour(10).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime later = tomorrow.plusHours(1);
+        HealthCentreService centre = new HealthCentreService("CHC02", new LocalDateTime[][]{{tomorrow, later}});
 
-        Doctor doctor = new Doctor("D01", "Dr. Meera", "General Medicine", 500.00);
+        Doctor doctor = new Doctor("D02", "Dr. Meera", "General Medicine", 600.00);
         centre.addDoctor(doctor);
 
-        Patient normal = new WalkInPatient("P101", "Arun", 35, false);
-        Patient senior = new AppointmentPatient("P102", "Lakshmi", 67, true);
-        Patient emergency = new EmergencyPatient("P103", "Ravi", 42, "Severe breathing difficulty");
+        Patient regular = new WalkInPatient("P201", "Arun", 35, false);
+        Patient eligible = new AppointmentPatient("P202", "Lakshmi", 67, true);
+        Patient emergency = new EmergencyPatient("P203", "Ravi", 42, "Breathing difficulty");
 
-        centre.registerPatient(normal);
-        centre.registerPatient(senior);
+        centre.registerPatient(regular);
+        centre.registerPatient(eligible);
         centre.registerPatient(emergency);
 
-        String token1 = centre.allocateAppointment(normal, doctor, slot1, Appointment.Mode.IN_PERSON);
-        String token2 = centre.allocateAppointment(senior, doctor, slot2, Appointment.Mode.TELECONSULTATION);
+        String regularToken = centre.allocateAppointment(regular, doctor, tomorrow, Appointment.Mode.IN_PERSON);
+        String remoteToken = centre.allocateAppointment(eligible, doctor, later, Appointment.Mode.TELECONSULTATION);
+        TeleconsultationAppointment remote = new TeleconsultationAppointment(
+                remoteToken, eligible, doctor, later, "MEET-SESSION2-01");
 
-        centre.addToWaitingQueue(normal);
-        centre.addToWaitingQueue(senior);
+        centre.addToWaitingQueue(regular);
+        centre.addToWaitingQueue(eligible);
         centre.addToWaitingQueue(emergency);
 
-        System.out.println("Allocated tokens: " + token1 + ", " + token2);
-        System.out.println("Next patient by priority: " + centre.nextPatient());
-        System.out.println("Bill for " + token2 + ": Rs. "
-                + centre.generateBill("BILL-02", token2).calculateAmount());
-        System.out.println("\nDAILY SUMMARY\n" + centre.dailySummary());
+        Bill standardBill = new Bill("B201", centre.getAppointments().get(0));
+        Bill subsidisedRemoteBill = new Bill("B202", remote, new CommunityFeePolicy());
 
-        Appointment sample = new Appointment("DEMO-1", normal, doctor, slot1);
-        Appointment tele = new Appointment("DEMO-2", senior, doctor, slot2, Appointment.Mode.TELECONSULTATION);
-        System.out.println("Modes: " + sample.getMode() + ", " + tele.getMode());
-        System.out.println("Static registered count: " + HealthCentreService.getRegisteredPatientCount());
+        System.out.println("In-person token: " + regularToken);
+        System.out.println("Teleconsultation token: " + remoteToken);
+        System.out.println("Meeting reference: " + remote.getMeetingReference());
+        System.out.println("Standard bill: Rs. " + standardBill.calculateAmount());
+        System.out.println("Eligible teleconsultation bill: Rs. " + subsidisedRemoteBill.calculateAmount());
+        System.out.println("Next patient: " + centre.nextPatient());
+        System.out.println("\nDAILY SUMMARY\n" + centre.dailySummary());
     }
 }
