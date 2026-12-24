@@ -1,31 +1,29 @@
-# Community Health-Centre Appointment and Queue Management System
+# CSA0905 – Programming in Java | Session 2
 
 **Student:** Sahhanaa Shree T  
 **Register Number:** 192511283  
-**Course:** CSA09 – Programming in Java | Assignment 1 – CO1
+**Repository:** https://github.com/sahhanaa44/CSA0905-Java
 
-## Requirements
-- Java 17 or later
-- Terminal / Command Prompt
+## Project
+Community Health-Centre Appointment and Queue Management System. Session 2 extends the first session with a specialised teleconsultation appointment and a replaceable fee policy for eligible-patient subsidies.
 
-## Compile and run (Windows PowerShell)
+## Structure
+- `src/model/` – patient, doctor, appointment, bill, interfaces and fee policies
+- `src/service/` – registration, scheduling, queue and summary operations
+- `src/app/` – runnable demonstration
+- `TEST_CASES.md` – test scenarios
+
+## Compile and run
+Run from the Session-2 directory:
 ```powershell
 javac -d out src/model/*.java src/service/*.java src/app/*.java
 java -cp out app.Main
 ```
 
-## Project structure
-- `src/model/` – patient hierarchy, doctor, appointment, bill and interfaces
-- `src/service/` – registration, scheduling, queue, billing and summary logic
-- `src/app/` – application entry point
+## Session 2 additions
+- `TeleconsultationAppointment` stores a remote meeting reference.
+- `FeePolicy` defines a reusable fee calculation contract.
+- `CommunityFeePolicy` applies an 80% teleconsultation rate and a 50% eligible-patient subsidy.
+- `Bill` delegates fee calculation to the policy.
 
-## Features
-1. Patient registration with unique patient IDs.
-2. Doctor registration and specialisation/fee details.
-3. Appointment allocation with configured slots and conflict checks.
-4. Branch-prefixed token generation.
-5. Priority queue for emergency, senior and regular patients.
-6. Bill generation with teleconsultation discount and eligible-patient subsidy.
-7. Daily summary and validation of invalid data.
-
-The application uses in-memory collections; data is not retained after exit. Run locally and capture your own output screenshot for the report.
+The project uses in-memory data for demonstration. Capture your own execution screenshot for submission.
