@@ -6,14 +6,16 @@ public class Bill implements Payable {
     private final double amount;
 
     public Bill(String billId, Appointment appointment) {
+        this(billId, appointment, new CommunityFeePolicy());
+    }
+
+    public Bill(String billId, Appointment appointment, FeePolicy feePolicy) {
         if (billId == null || billId.isBlank()) throw new IllegalArgumentException("Bill ID is required");
-        if (appointment == null) throw new IllegalArgumentException("Appointment is required");
+        if (appointment == null || feePolicy == null) throw new IllegalArgumentException("Appointment and fee policy are required");
         this.billId = billId;
         this.appointment = appointment;
-        double fee = appointment.getDoctor().getConsultationFee();
-        if (appointment.getMode() == Appointment.Mode.TELECONSULTATION) fee *= 0.80;
-        if (appointment.getPatient().isSubsidyEligible()) fee *= 0.50;
-        this.amount = Payable.roundCurrency(fee);
+        double baseFee = appointment.getDoctor().getConsultationFee();
+        this.amount = Payable.roundCurrency(feePolicy.apply(baseFee, appointment.getPatient(), appointment));
     }
 
     public String getBillId() { return billId; }
