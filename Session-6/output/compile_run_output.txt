@@ -1,0 +1,11 @@
+STDOUT:
+Registered patients: 3
+Appointment token: 1001
+Consultation mode: TELECONSULTATION
+Next patient: Kavin
+Bill amount: Rs.240.00
+Total appointments: 1
+
+STDERR:
+
+EXIT CODE: 0
